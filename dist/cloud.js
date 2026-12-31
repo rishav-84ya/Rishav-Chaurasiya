@@ -44,7 +44,7 @@ function loop(now){
  if(play&&visible&&!drag&&now-last>32){spin+=Math.min(45,now-last)*.00022;last=now;draw()}
  requestAnimationFrame(loop)
 }
-function label(){button.textContent=play?'Ⅱ':'▶';button.setAttribute('aria-label',play?'Pause animation':'Play animation')}
+function label(){button.textContent=play?'Ⅱ':'▶︎';button.setAttribute('aria-label',play?'Pause animation':'Play animation')}
 button.onclick=()=>{play=!play;label()}
 canvas.onpointerdown=e=>{drag=[e.clientX,e.clientY];canvas.setPointerCapture(e.pointerId)}
 canvas.onpointermove=e=>{if(drag){spin+=(e.clientX-drag[0])*.01;tilt+=(e.clientY-drag[1])*.01;drag=[e.clientX,e.clientY];draw()}}
@@ -84,3 +84,12 @@ filterForm.hidden=false
 filterForm.oninput=filterProjects
 filterForm.onreset=()=>setTimeout(filterProjects,0)
 filterForm.onsubmit=event=>event.preventDefault()
+document.querySelector('#lab details').addEventListener('toggle',resize)
+const stopMotion=document.querySelector('#stop')
+function setMotion(paused){
+ document.body.classList.toggle('still',paused)
+ stopMotion.textContent=paused?'▶︎':'Ⅱ'
+ stopMotion.setAttribute('aria-label',paused?'Play motion':'Pause motion')
+}
+setMotion(!play)
+stopMotion.onclick=()=>setMotion(!document.body.classList.contains('still'))
