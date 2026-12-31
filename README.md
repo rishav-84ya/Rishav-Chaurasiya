@@ -1,10 +1,12 @@
 # Rishav Chaurasiya
 
-[![Rishav Chaurasiya · Data science, machine learning and game development](dist/studio.webp)](https://rishav-chaurasiya.officialtips527.workers.dev/)
+[![Rishav Chaurasiya · Data science, machine learning and game development](dist/wall.webp)](https://rishav-chaurasiya.officialtips527.workers.dev/)
 
 [Portfolio](https://rishav-chaurasiya.officialtips527.workers.dev/) · [24-second project reel](dist/work.mp4) · [Interactive lab](https://rishav-chaurasiya.officialtips527.workers.dev/#lab) · [Kaggle](https://www.kaggle.com/rishav84ya)
 
-My portfolio combines machine learning, data analysis and multiplayer games. The reel shows actual scores from the first match in my IPL dataset, an illustration of RIVA’s two-model routing and footage from Rift Rush V45. The soundtrack is optional. Select **Sound on/off** to control it independently of the video.
+**Rishav OS** is a browser desktop with draggable windows, searchable project files, a local question-and-answer assistant, a game and shortcuts to Microsoft Excel and PowerPoint online. The assistant uses predefined answers. It reads the project and skill entries in [Classic view](https://rishav-chaurasiya.officialtips527.workers.dev/classic) and keeps questions in the browser.
+
+My portfolio combines machine learning, data analysis and multiplayer games. The reel shows actual scores from the first match in my IPL dataset, an illustration of RIVA’s two-model routing and footage from Rift Rush V45. The soundtrack is optional. Use the speaker control to control it independently of the video.
 
 ## Run locally
 
@@ -16,6 +18,6 @@ Connect this repository to the `rishav-chaurasiya` Worker, use the main branch a
 
 ## Edit
 
-Update dist/index.html for the 18-project directory and content, dist/style.css for layout, dist/cloud.js for motion and the game, and dist/resume.html for the résumé. Space Grotesk is bundled under the SIL Open Font License in dist/OFL.txt.
+Update dist/index.html, desktop.js and desktop.css for the desktop. Edit dist/classic.html for shared project content, style.css and cloud.js for the classic view, and dist/resume.html for the résumé. Space Grotesk is bundled under the SIL Open Font License in dist/OFL.txt.
 
 [GitHub profile](https://github.com/rishav-84ya)
