@@ -1,6 +1,6 @@
 # Rishav Chaurasiya
 
-My portfolio covers machine learning, computer vision, data science and interactive software. It includes project notes, demos, a printable résumé and an interactive point cloud.
+My portfolio covers machine learning, computer vision, data science and interactive software. It includes a profile card, a searchable directory of 18 public repositories, project notes, demos, a printable résumé and an interactive point cloud.
 
 [Portfolio website](https://rishav-chaurasiya.officialtips527.workers.dev/)
 
@@ -16,4 +16,4 @@ Connect this repository to the `rishav-chaurasiya` Worker, use the main branch a
 
 Update dist/index.html for content, dist/style.css for layout, dist/cloud.js for motion and dist/resume.html for the résumé. Space Grotesk is bundled under the SIL Open Font License in dist/OFL.txt.
 
-[GitHub profile](https://github.com/rishav-84ya)
+[Kaggle](https://www.kaggle.com/rishav84ya) · [GitHub profile](https://github.com/rishav-84ya)

@@ -65,3 +65,22 @@ for(const [i,n] of [3,5,7,5,3].entries()){
  prev=layer
 }
 net.innerHTML=edges+nodes
+
+const filterForm=document.querySelector('#filter')
+const query=document.querySelector('#query')
+const topic=document.querySelector('#topic')
+const entries=[...document.querySelectorAll('#catalog li')]
+function filterProjects(){
+ const terms=query.value.toLowerCase().trim().split(/\s+/)
+ let matches=0
+ for(const row of entries){
+  const data=(row.dataset.name+' '+row.textContent).toLowerCase()
+  row.hidden=!!(topic.value && row.dataset.topic!==topic.value)||!terms.every(term=>data.includes(term))
+  if(!row.hidden) matches++
+ }
+ document.querySelector('#count').textContent=matches?matches+' of '+entries.length+' repositories':'No matches. Try a different topic or clear the search.'
+}
+filterForm.hidden=false
+filterForm.oninput=filterProjects
+filterForm.onreset=()=>setTimeout(filterProjects,0)
+filterForm.onsubmit=event=>event.preventDefault()
