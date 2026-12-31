@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rishav Chaurasiya · AI &amp; Machine Learning</title>
+<meta name="description" content="Explore Rishav Chaurasiya’s projects in machine learning, document retrieval, sports forecasting and computer vision.">
+<link rel="icon" href="portrait.png"><link rel="preload" href="space.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="style.css"><script defer src="cloud.js"></script></head>
+<body id="home"><header><nav class="wrap"><a class="brand" href="#home"><img src="portrait.png" alt="" width="44" height="44">Rishav<span>.dev</span></a>
+<div class="links"><a href="#work">Work</a><a href="#about">About</a><a href="#skills">Skills</a></div>
+<a class="btn" href="#contact"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg>Get in touch</a></nav></header>
+<main><section class="hero wrap">
+<div class="lead"><div class="status"><i></i>Open to internships</div>
+<h1>Rishav<br><span>Chaurasiya</span></h1>
+<p>I build machine learning systems that answer questions about documents, track movement in video and predict cricket scores.</p>
+<div class="buttons"><a class="btn green" href="#work"><svg viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>View work</a>
+<a class="btn" href="resume.html"><svg viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5zM14 2v6h5M8 12h8M8 16h6"/></svg>Résumé</a></div></div>
+<div class="art"><canvas aria-label="Rotating blue and mint point cloud in a trefoil knot. Drag to rotate."></canvas>
+<div class="caption"><button aria-label="Pause animation" id="motion">Ⅱ</button> <span>DRAG TO ROTATE</span></div></div></section>
+<section id="work" class="wrap block"><div class="heading"><h2>Selected work<span>.</span></h2><a href="https://github.com/rishav-84ya?tab=repositories">All repositories</a></div>
+<div class="grid">
+<article><div class="visual neural"><svg viewBox="0 0 520 235" id="network" aria-hidden="true"></svg></div>
+<div class="copy"><small>Generative AI · Python</small><h3>RIVA</h3><p>Ask questions about a document or get coding help inside VS Code. RIVA routes chat and code requests to separate Qwen models.</p>
+<details><summary>How it works</summary><p>Qwen3 8B handles conversation and Qwen2.5 Coder 7B handles code on two T4 GPUs. Document search retrieves relevant passages with FAISS or pgvector. A FastAPI bridge connects the assistant to the editor.</p></details>
+<footer><a href="https://github.com/rishav-84ya/RIVA">Source code</a><a href="https://riva-ai.officialtips527.workers.dev/">Live demo</a></footer></div></article>
+<article><div class="visual track"><svg viewBox="0 0 520 235" aria-hidden="true">
+<defs><g id="person" fill="#b5d9fa"><circle cy="-39" r="10"/><path d="M-11-26Q0-31 11-26L17 2 11 4 7-14 8 4 15 41 8 41 0 11-6 41-13 41-8 4-8-13-14 6-20 5Z"/></g></defs>
+<path stroke="#5480b0" fill="none" d="M0 66H520M0 90H520M0 123H520M0 167H520M0 225H520M260 66V235M230 66 110 235M290 66 410 235M320 66 560 235M200 66-40 235"/>
+<path d="M126 184 344 184 412 114 226 114Z" fill="#36d5ff24" stroke="#60caff"/>
+<g transform="translate(158 121)"><use href="#person"/><rect x="-32" y="-57" width="64" height="106"/><text x="-32" y="-64">ID 07</text></g>
+<g transform="translate(322 144) scale(1.25)"><use href="#person"/><rect x="-32" y="-57" width="64" height="106"/><text x="-32" y="-64">ID 12</text></g>
+<g transform="translate(420 85) scale(.72)"><use href="#person"/><rect x="-32" y="-57" width="64" height="106"/><text x="-32" y="-64">ID 19</text></g></svg></div>
+<div class="copy"><small>Computer vision · YOLO11n</small><h3>Multi-person tracking</h3><p>Measure how many people enter a zone and how long they stay, without needing to know their identities.</p>
+<details><summary>How it works</summary><p>ByteTrack assigns temporary IDs to detections. Polygon boundaries turn tracks into entry and exit events. The pipeline exports an annotated MP4 and timestamped JSON for review.</p></details>
+<footer><a href="https://github.com/rishav-84ya/multi-person-computer-vision-analytics-Starting-GitHub-profile-setup-session">Source code</a></footer></div></article>
+<article><div class="visual pitch"><svg viewBox="0 0 520 235" aria-hidden="true"><g transform="rotate(28 260 118)"><rect x="222" y="18" width="76" height="200" fill="#c7d995" opacity=".65"/><path stroke="white" fill="none" stroke-width="2" d="M208 52H312M208 185H312M238 22V60M282 22V60M238 210V176M282 210V176"/><path stroke="#fff" stroke-width="6" d="M249 34h22M249 202h22"/></g><path d="M228 177Q180 12 439 48" stroke="#fbfb75" fill="none" stroke-dasharray="5 5" stroke-width="2"/><circle cx="439" cy="48" r="7" fill="white"/></svg></div><div class="copy"><small>Deep learning · TensorFlow</small><h3>IPL score predictor</h3><p>Estimate a cricket team’s final score while the innings is still in progress. The model uses 76,014 ball records.</p><details><summary>How it works</summary><p>I split the data by match ID so deliveries from a single match never appear in both training and evaluation. The Keras model uses Huber loss to limit the impact of large errors.</p></details><footer><a href="https://github.com/rishav-84ya/IPL-Score-Predictor-using-Deep-Learning">Source code</a></footer></div></article>
+<article><img class="visual" src="campus.webp" loading="lazy" alt="Illustrated EDU-SHARE campus"><div class="copy"><small>Web development · Cloudflare</small><h3>EDU-SHARE</h3><p>Students can find course materials, save useful notes and follow universities. Teachers can share multiple files in one upload.</p><details><summary>How it works</summary><p>The platform uses a Cloudflare Worker and a SQLite-backed Durable Object to manage academic content and account activity.</p></details><footer><a href="https://github.com/rishav-84ya/EDU-SHARE-A-Targeted-Knowledge-Exchange-Platform">Source code</a><a href="https://edushare.officialtips527.workers.dev/">Live demo</a></footer></div></article>
+<article class="wide"><img class="visual" src="arena.webp" loading="lazy" alt="Pixel arena in Rift Rush"><div class="copy"><small>Android · Kotlin</small><h3>Rift Rush V45</h3><p>A pixel-art arena shooter for Android. Practice against bots or join a multiplayer match with friends.</p><footer><a href="https://github.com/rishav-84ya/rift-rush-skybound-v45">Source code</a><a href="https://rift-rush-skybound-v45.officialtips527.workers.dev/">Game website</a></footer></div></article>
+</div></section>
+<section class="wrap block grid"><div id="about"><h2>About me<span>.</span></h2><p>I’m a computer science and engineering student graduating in July 2027 and a DataCamp Certified Data Analyst Associate.</p><p>I like working on the parts of a project that decide whether people can trust the result, from splitting cricket data by match to showing which passages an assistant used.</p></div>
+<div id="skills"><h2>Skills<span>.</span></h2><p><b>Languages</b>Python, SQL, JavaScript, Java, C++</p><p><b>Machine learning</b>PyTorch, TensorFlow, scikit-learn, Hugging Face</p><p><b>Data and applications</b>pandas, Power BI, FastAPI, PostgreSQL, Git</p></div></section>
+<section class="wrap block" id="contact"><h2>Get in touch<span>.</span></h2><p>I’m looking for internships in AI, machine learning and data science.</p>
+<a href="mailto:chaurasiyarishav1@gmail.com">chaurasiyarishav1@gmail.com</a>
+<footer><a href="https://github.com/rishav-84ya">GitHub</a><a href="https://www.linkedin.com/in/rishav-chaurasiya-3517a7380/">LinkedIn</a><a href="mailto:chaurasiyarishav1@gmail.com?subject=Internship%20referral%20for%20Rishav&amp;body=Hi%20Rishav%2C%0ACompany%3A%20%0ARole%20or%20job%20link%3A%20%0ANext%20steps%3A%20">Refer me for a role</a></footer></section></main></body></html>

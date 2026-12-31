@@ -1,0 +1,64 @@
+@font-face{font-family:Space;src:url(space.ttf);font-weight:700;font-display:swap}
+*{box-sizing:border-box}
+:root{--mint:#66fac0;--rule:#223134;background:#060b0e;color:#f5f9fa;font:16px Arial,sans-serif;scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(ellipse 43% 560px at 74% 370px,#08232a88,transparent)}
+.wrap{width:min(88%,1216px);margin:auto}
+header,.block{border-bottom:1px solid var(--rule)}
+nav,.links,.brand,.btn,.buttons,.status,.heading,footer,.caption{display:flex;align-items:center;gap:20px}
+nav,.heading{justify-content:space-between}
+nav{height:88px}
+a,summary{color:inherit;text-decoration:none;cursor:pointer;transition:color .2s}
+a:hover,summary:hover,h1 span,h2 span,.brand span,small,#contact>a{color:var(--mint)}
+.brand{gap:0;font:bold 23px Space,Arial;letter-spacing:-1px}
+.brand img{image-rendering:pixelated;margin-right:10px;border-radius:50%}
+.links{gap:42px;color:#c0cbcf}
+.btn{border:1px solid #435054;border-radius:9px;padding:0 22px;height:52px;gap:10px;font-weight:bold;transition:.2s}
+.btn svg{width:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round}
+.btn:hover,button:hover{border-color:var(--mint);transform:translateY(-2px)}
+nav .btn{height:43px;padding:0 17px;font-size:15px}
+.green{background:var(--mint);color:#05231c;border:0}
+.green:hover{background:#a1ffdb;color:#05231c}
+.hero{position:relative;display:flex;align-items:center;min-height:clamp(590px,47vw,700px);padding:55px 0 70px}
+.status{gap:12px;color:#abdfcf;font-size:15px}
+i{height:8px;width:8px;border-radius:100%;background:var(--mint);box-shadow:0 0 0 5px #65ffc218,0 0 15px #65ffc26b;margin-left:5px}
+h1,h2,h3{font-family:Space,Arial,sans-serif;margin:0;letter-spacing:-.055em}
+h1{font-size:clamp(68px,7.45vw,106px);line-height:.99;margin:26px 0}
+p{color:#b0bdc5;line-height:1.65;font-size:18px}
+.lead p{max-width:490px;width:42vw;font-size:clamp(18px,1.45vw,21px)}
+.buttons{margin-top:34px;gap:14px}
+.art{position:absolute;right:-5%;width:56%;height:100%;top:0}
+canvas{width:100%;height:100%;display:block;cursor:grab;touch-action:pan-y}
+canvas:active{cursor:grabbing}
+.caption{position:absolute;bottom:5%;right:9%;gap:12px;color:#8da7ac;font:14px monospace;letter-spacing:.07em}
+button{background:#08151a;color:#adcbc8;border-radius:50%;width:38px;height:38px;border:1px solid #345052;cursor:pointer}
+.block{border-top:1px solid var(--rule);padding:58px 0 72px;border-bottom:none}
+h2{font-size:clamp(38px,3.6vw,54px)}
+.heading{margin-bottom:32px}
+.heading a,footer a{border-bottom:1px solid #56807a;padding-bottom:4px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
+article{border:1px solid var(--rule);border-radius:18px;background:#0b1217;overflow:hidden;transition:border-color .3s}
+article:hover{border-color:#41675e}
+.visual{display:block;width:100%;aspect-ratio:520/235;object-fit:cover;background:radial-gradient(ellipse at center,#143854,#071526)}
+.visual svg{width:100%;display:block}
+.track rect{stroke:#60ffbd;fill:none;stroke-width:1.5}
+.track text{fill:#65f8c2;font:14px monospace}
+.pitch{background:repeating-linear-gradient(115deg,#143925 0 45px,#19422c 45px 90px)}
+.copy{padding:30px}
+small{font:14px monospace}
+h3{font-size:32px;margin-top:12px}
+footer{margin-top:28px;flex-wrap:wrap;gap:24px}
+.wide{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;align-items:center}
+.wide img{height:100%}
+b{display:block;color:#ebf3f4}
+#about{max-width:500px}
+#contact{padding-bottom:100px}
+#contact>a{font:bold clamp(18px,3vw,32px) Space,Arial}
+@media(max-width:820px){
+nav{height:auto;flex-wrap:wrap;padding:18px 0;gap:16px}.links{order:3;width:100%;justify-content:space-around;gap:15px}
+.brand{font-size:19px}.brand img{width:34px;height:34px;margin-right:6px}nav .btn{font-size:14px;padding:0 10px;height:38px}
+.hero{display:block;padding:48px 0 0}.lead p{width:auto}.art{position:relative;right:auto;width:100%;height:min(90vw,480px)}.caption{right:0;bottom:3%;font-size:14px}
+h1{font-size:min(15.4vw,94px);margin:22px 0}.buttons{gap:10px;margin-top:24px}.buttons a{padding:0 15px;font-size:15px}
+.grid,.wide{display:block}.wide img{height:auto}article{margin-bottom:24px}.block{padding:36px 0}.copy{padding:22px}.heading{align-items:start;flex-direction:column;gap:10px}#skills{margin-top:40px}footer{gap:18px}
+}
+@media(max-width:365px){nav .btn svg,.buttons svg{display:none}.brand img{width:28px;height:28px}}
+@media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*{transition:none!important}}

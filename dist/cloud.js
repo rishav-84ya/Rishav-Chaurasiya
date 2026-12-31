@@ -1,0 +1,67 @@
+const canvas=document.querySelector('canvas'), ctx=canvas.getContext('2d'), button=document.querySelector('#motion')
+const {sin,cos,PI}=Math, tau=PI*2
+let spin=.35, tilt=.24, drag, last=0, visible=true, play=!matchMedia('(prefers-reduced-motion: reduce)').matches
+// Sweep a ring along a trefoil, using the local tangent for orientation.
+function knot(t){return [sin(t)+2*sin(t*2),cos(t)-2*cos(t*2),-sin(t*3)]}
+const dots=[],stars=Array.from({length:420},()=>[Math.random(),Math.random(),Math.random()])
+for(let i=0;i<390;i++){
+ const t=i*tau/390, [x,y,z]=knot(t), [a,b,c]=knot(t+.001).map((v,j)=>v-[x,y,z][j])
+ const h=Math.hypot(a,b),l=Math.hypot(h,c)
+ for(let j=0;j<54;j++){
+  const u=j*tau/54+t*3,r=.62+.06*sin(6*t+3*u),s=r*sin(u),q=r*cos(u)
+  dots.push([x-q*b/h-s*a*c/h/l,y+q*a/h-s*b*c/h/l,z+s*h/l,cos(u*3+t*5),j])
+ }
+}
+function resize(){
+ const ratio=Math.min(devicePixelRatio,2)
+ canvas.width=canvas.clientWidth*ratio;canvas.height=canvas.clientHeight*ratio
+ draw()
+}
+function draw(){
+ const w=canvas.width,h=canvas.height,m=Math.min(w,h), k=m/7.95
+ ctx.clearRect(0,0,w,h)
+ ctx.fillStyle='#a4edff'
+ for(const [x,y,v] of stars){
+  ctx.globalAlpha=v*.65
+  ctx.fillRect(x*w,y*h,v*m/360,v*m/360)
+ }
+ const ca=cos(spin),sa=sin(spin),cb=cos(tilt),sb=sin(tilt)
+ ctx.globalCompositeOperation='lighter'
+ const shades=['#1956ea','#167cf5','#00a3ed','#00bada','#00d9ab','#28f9ae','#88ffcc']
+ for(const [x,y,z,f,j] of dots){
+  const a=x*ca+z*sa,b=z*ca-x*sa,d=y*sb+b*cb,v=y*cb-b*sb
+  const scale=k*(1+d*.045),X=w*.5+a*scale,Y=h*.49-v*scale
+  const light=Math.min(1,Math.max(.1,.62+d*.13+f*.16))
+  ctx.globalAlpha=light
+  ctx.fillStyle=shades[Math.min(6,Math.max(0,Math.floor(3.6+v*.7-a*.5+f)))]
+  const size=m*(.0012+.0022*light)
+  ctx.fillRect(X,Y,size,size)
+  if(j%6===0){ctx.globalAlpha=light*.07;ctx.fillRect(X-size,Y-size,3*size,3*size)}
+ }
+ ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over'
+}
+function loop(now){
+ if(play&&visible&&!drag&&now-last>32){spin+=Math.min(45,now-last)*.00022;last=now;draw()}
+ requestAnimationFrame(loop)
+}
+function label(){button.textContent=play?'Ⅱ':'▶';button.setAttribute('aria-label',play?'Pause animation':'Play animation')}
+button.onclick=()=>{play=!play;label()}
+canvas.onpointerdown=e=>{drag=[e.clientX,e.clientY];canvas.setPointerCapture(e.pointerId)}
+canvas.onpointermove=e=>{if(drag){spin+=(e.clientX-drag[0])*.01;tilt+=(e.clientY-drag[1])*.01;drag=[e.clientX,e.clientY];draw()}}
+canvas.onlostpointercapture=()=>drag=null
+new IntersectionObserver(([entry])=>visible=entry.isIntersecting).observe(canvas)
+window.addEventListener('resize',resize)
+label();resize();requestAnimationFrame(loop)
+const net=document.querySelector('#network')
+let edges='',nodes='',prev=[]
+for(const [i,n] of [3,5,7,5,3].entries()){
+ const layer=[]
+ for(let j=0;j<n;j++){
+  const x=62+i*99,y=117+(j-(n-1)/2)*30
+  for(const [a,b] of prev)edges+='<line x1="'+a+'" y1="'+b+'" x2="'+x+'" y2="'+y+'" stroke="#4be5e6" opacity=".29"/>'
+  layer.push([x,y])
+  nodes+='<circle cx="'+x+'" cy="'+y+'" r="11" fill="#3fffff22"/><circle cx="'+x+'" cy="'+y+'" r="5" fill="'+(i<2?'#64baff':'#73ffcc')+'"/>'
+ }
+ prev=layer
+}
+net.innerHTML=edges+nodes
