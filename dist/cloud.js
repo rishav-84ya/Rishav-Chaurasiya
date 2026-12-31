@@ -44,7 +44,7 @@ function loop(now){
  if(play&&visible&&!drag&&now-last>32){spin+=Math.min(45,now-last)*.00022;last=now;draw()}
  requestAnimationFrame(loop)
 }
-function label(){button.textContent=play?'Ⅱ':'▶︎';button.setAttribute('aria-label',play?'Pause animation':'Play animation')}
+function label(){button.textContent=play?'Ⅱ':'▷';button.setAttribute('aria-label',play?'Pause animation':'Play animation')}
 button.onclick=()=>{play=!play;label()}
 canvas.onpointerdown=e=>{drag=[e.clientX,e.clientY];canvas.setPointerCapture(e.pointerId)}
 canvas.onpointermove=e=>{if(drag){spin+=(e.clientX-drag[0])*.01;tilt+=(e.clientY-drag[1])*.01;drag=[e.clientX,e.clientY];draw()}}
@@ -85,11 +85,75 @@ filterForm.oninput=filterProjects
 filterForm.onreset=()=>setTimeout(filterProjects,0)
 filterForm.onsubmit=event=>event.preventDefault()
 document.querySelector('#lab details').addEventListener('toggle',resize)
-const stopMotion=document.querySelector('#stop')
-function setMotion(paused){
+const select=s=>document.querySelector(s)
+const stopMotion=select('#stop')
+function motion(paused){
  document.body.classList.toggle('still',paused)
- stopMotion.textContent=paused?'▶︎':'Ⅱ'
+ stopMotion.textContent=paused?'▷':'Ⅱ'
  stopMotion.setAttribute('aria-label',paused?'Play motion':'Pause motion')
+ play=!paused;label()
 }
-setMotion(!play)
-stopMotion.onclick=()=>setMotion(!document.body.classList.contains('still'))
+motion(!play)
+stopMotion.onclick=()=>motion(!document.body.classList.contains('still'))
+for(let i=0;i<85;i++){
+ const star=document.createElement('b')
+ star.style.cssText='left:'+Math.random()*99+'%;top:'+Math.random()*38+'%;animation-delay:-'+Math.random()*4+'s'
+ select('#sky').append(star)
+}
+const music=select('#music'),sound=select('#sound'),film=select('dialog'),video=select('video')
+music.volume=.45
+function soundLabel(){
+ sound.setAttribute('aria-pressed',String(!music.paused))
+ sound.lastElementChild.textContent=music.paused?'Sound off':'Sound on'
+}
+music.onplaying=music.onpause=soundLabel
+sound.onclick=()=>music.paused?music.play().catch(()=>sound.lastElementChild.textContent='Retry sound'):music.pause()
+let resumeMusic=false
+function showFilm(time){
+ resumeMusic=!music.paused
+ music.pause()
+ film.showModal()
+ video.currentTime=time
+ video.volume=.6
+ video.play().catch(()=>{})
+}
+select('#watch').onclick=()=>showFilm(0)
+select('.gameFilm').onclick=()=>showFilm(12)
+select('#closeFilm').onclick=()=>film.close()
+film.onclose=()=>{video.pause();if(resumeMusic)music.play().catch(soundLabel)}
+const tiles=select('#tiles'),start=select('#start'),score=select('#score')
+let target=-1,points=0,until,moveAt,timer
+function nextPixel(){
+ const old=target
+ do{target=Math.floor(Math.random()*9)}while(target===old)
+ Array.from(tiles.children).forEach((tile,i)=>{
+ tile.classList.toggle('target',i===target)
+ tile.textContent=(i===target?'◆ ':'')+(i+1)
+ })
+ moveAt=performance.now()+Math.max(460,1050-points*26)
+}
+function hit(i){
+ if(target===i&&performance.now()<until){points++;nextPixel();tick()}
+}
+for(let i=0;i<9;i++){
+ const tile=document.createElement('button')
+ tile.disabled=true;tile.textContent=i+1;tile.onclick=()=>hit(i);tiles.append(tile)
+}
+function tick(){
+ const now=performance.now(),left=Math.ceil((until-now)/1000)
+ if(left<=0){
+ clearInterval(timer);target=-1
+ for(const [i,tile] of Array.from(tiles.children).entries()){tile.disabled=true;tile.className='';tile.textContent=i+1}
+ score.textContent='Final score '+points;start.textContent='Play again';return
+ }
+ if(now>=moveAt)nextPixel()
+ score.textContent='Score '+points+' · '+left+'s'
+}
+start.onclick=()=>{
+ clearInterval(timer);points=0;until=performance.now()+15000
+ for(const tile of tiles.children)tile.disabled=false
+ start.textContent='Restart';nextPixel();tick();timer=setInterval(tick,80)
+}
+document.addEventListener('keydown',e=>{
+ if(target>=0&&!film.open&&!e.repeat&&/^[1-9]$/.test(e.key)&&!e.target.matches('input,select'))hit(Number(e.key)-1)
+})
